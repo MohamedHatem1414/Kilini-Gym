@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kilini Fitness | Luxury Gym & Fitness Club</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        titan: {
+                            red: '#e11d48',
+                            darkRed: '#be123c',
+                            black: '#09090b',
+                            slate: '#18181b'
+                        }
+                    },
+                    screens: { 'xs': '375px' }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #e11d48 #09090b;
+        }
+        * {
+            transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .font-en { font-family: 'Inter', sans-serif; }
+        .font-ar { font-family: 'Cairo', sans-serif; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        html:not(.dark) ::-webkit-scrollbar-track { background: #f4f4f5; }
+        ::-webkit-scrollbar-thumb { background: #e11d48; border-radius: 4px; }
+        
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(24, 24, 27, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        html:not(.dark) body {
+            background: #f5f5f5;
+            color: #18181b;
+        }
+        html:not(.dark) .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hero-rise {
+            opacity: 0;
+            transform: translateY(28px);
+            animation: heroRise 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
+        }
+        .hero-rise.delay-1 { animation-delay: 0.15s; }
+        .hero-rise.delay-2 { animation-delay: 0.35s; }
+        .hero-rise.delay-3 { animation-delay: 0.55s; }
+        @keyframes heroRise {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="font-en bg-zinc-950 text-zinc-50 dark:bg-zinc-950 dark:text-zinc-50 light:bg-zinc-50 light:text-zinc-900 overflow-x-hidden selection:bg-rose-600 selection:text-white">
+
+    <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-rose-600 z-[100] w-0 transition-all duration-75"></div>
+
+    <a href="#memberships" class="fixed bottom-16 right-4 z-50 bg-rose-600 hover:bg-rose-700 text-white font-bold px-5 py-3 rounded-full shadow-lg shadow-rose-600/30 hover:scale-110 active:scale-95 flex items-center gap-2 text-sm uppercase tracking-wider sm:bottom-18 sm:right-5">
+        <span class="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-rose-400 opacity-75"></span>
+        <span data-i18n="floatJoin">Join Now</span>
+    </a>
+
+    <header class="sticky top-0 z-50 glass-card shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div id="logoText" class="text-xl sm:text-2xl font-black tracking-tighter text-rose-600 cursor-pointer">
+                Kilini Fitness
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-widest">
+                <a href="#home" data-i18n="navHome" class="hover:text-rose-500 transition-colors">Home</a>
+                <a href="#about" data-i18n="navAbout" class="hover:text-rose-500 transition-colors">About</a>
+                <a href="#memberships" data-i18n="navPlans" class="hover:text-rose-500 transition-colors">Memberships</a>
+                <a href="#bmi" data-i18n="navBmi" class="hover:text-rose-500 transition-colors">BMI Calculator</a>
+                <a href="#contact" data-i18n="navContact" class="hover:text-rose-500 transition-colors">Contact</a>
+            </nav>
+            
+            <div class="flex items-center gap-3">
+                <button id="langToggle" class="px-3 py-1.5 rounded-full text-[10px] font-bold uppercase border border-zinc-700 hover:bg-zinc-800 dark:hover:bg-zinc-800 hover:scale-105 active:scale-95 transition-all text-white bg-zinc-900">
+                    العربية
+                </button>
+                
+                <button id="themeToggle" class="p-2 rounded-full border border-zinc-700 hover:bg-zinc-800 transition-all flex items-center justify-center text-rose-500" aria-label="Toggle Theme">
+                    <svg id="sunIcon" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M16.243 17.657l.707.707M6.343 6.344l.707-.707A6 6 0 1112 21a6 6 0 010-12z"></path></svg>
+                    <svg id="moonIcon" class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="relative h-screen flex items-center justify-center text-center overflow-hidden bg-black">
+        <div class="absolute inset-0 z-0 opacity-40 dark:opacity-40 light:opacity-20">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80" alt="Gym Hero" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-zinc-950 z-10"></div>
+        
+        <div class="relative z-20 max-w-4xl px-4 flex flex-col items-center">
+            <h1 id="heroTitle" class="hero-rise text-4xl sm:text-6xl md:text-8xl font-black tracking-tight text-white uppercase">
+                <span data-i18n="heroLine1">BUILD YOUR</span>
+                <span class="text-rose-600 block sm:inline" data-i18n="heroLine2">BEST VERSION</span>
+            </h1>
+            <p data-i18n="heroSubtitle" class="hero-rise delay-1 mt-4 text-base sm:text-xl text-zinc-300 max-w-xl">
+                Train Hard. Stay Strong. Transform Your Life.
+            </p>
+            <div class="hero-rise delay-2 mt-8 flex flex-col xs:flex-row gap-4 w-full xs:w-auto">
+                <a href="#memberships" data-i18n="btnJoin" class="px-8 py-4 rounded-full font-bold bg-rose-600 text-white hover:bg-rose-700 shadow-lg shadow-rose-600/20 hover:-translate-y-1 active:translate-y-0 transition-all text-center uppercase tracking-wider text-sm">Join Now</a>
+                <a href="#about" data-i18n="btnExplore" class="px-8 py-4 rounded-full font-bold border border-zinc-500 bg-black/40 text-white hover:bg-white/10 hover:-translate-y-1 active:translate-y-0 transition-all text-center uppercase tracking-wider text-sm">Explore Club</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 py-12 -mt-16 relative z-30 reveal">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="glass-card rounded-2xl p-6 text-center shadow-xl">
+                <div class="text-3xl sm:text-4xl font-black text-rose-600 count-number" data-target="2500">0</div>
+                <div data-i18n="statMembers" class="text-xs font-bold text-zinc-400 mt-1 uppercase tracking-wider">Active Members</div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 text-center shadow-xl">
+                <div class="text-3xl sm:text-4xl font-black text-rose-600 count-number" data-target="15">20</div>
+                <div data-i18n="statCoaches" class="text-xs font-bold text-zinc-400 mt-1 uppercase tracking-wider">Expert Coaches</div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 text-center shadow-xl">
+                <div class="text-3xl sm:text-4xl font-black text-rose-600 count-number" data-target="8">5</div>
+                <div data-i18n="statYears" class="text-xs font-bold text-zinc-400 mt-1 uppercase tracking-wider">Years Experience</div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 text-center shadow-xl">
+                <div class="text-3xl sm:text-4xl font-black text-rose-600" data-i18n="statAccess">24/7</div>
+                <div data-i18n="statAccessDesc" class="text-xs font-bold text-zinc-400 mt-1 uppercase tracking-wider">Gym Access</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="max-w-7xl mx-auto px-4 py-16 sm:py-24 grid md:grid-cols-2 gap-12 items-center reveal">
+        <div class="relative rounded-2xl overflow-hidden group shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80" alt="Kilini Gym Story" class="w-full h-[350px] sm:h-[450px] object-cover group-hover:scale-105 duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+        </div>
+        <div class="space-y-6">
+            <span data-i18n="aboutBadge" class="text-xs font-black tracking-widest text-rose-600 uppercase">Our Story</span>
+            <h2 data-i18n="aboutTitle" class="text-3xl sm:text-5xl font-black uppercase text-zinc-900 dark:text-white">Welcome to Kilini Fitness</h2>
+            <p data-i18n="aboutDesc" class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm sm:text-base">
+                Founded with a mission to deliver an elite-level fitness environment, Titan Fitness bridges luxury and hard-core training. We provide top-of-the-line gear, dynamic motivational environments, and scientific athletic coaching to guarantee elite physical transformations.
+            </p>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 py-16 sm:py-24">
+        <div class="text-center mb-16 reveal">
+            <h2 data-i18n="featuresTitle" class="text-3xl sm:text-5xl font-black uppercase text-zinc-900 dark:text-white">Why Choose Kilini</h2>
+            <div class="h-1 w-20 bg-rose-600 mx-auto mt-4 rounded-full"></div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass-card rounded-2xl p-6 hover:-translate-y-2 transition-all duration-300 reveal">
+                <span class="text-3xl">🔥</span>
+                <h3 data-i18n="feat1Title" class="text-lg font-bold mt-4 text-zinc-900 dark:text-white uppercase">Premium Equipment</h3>
+                <p data-i18n="feat1Desc" class="text-xs text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">Train on cutting-edge, state-of-the-art biokinetic machines tailored for optimal performance.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6 hover:-translate-y-2 transition-all duration-300 reveal">
+                <span class="text-3xl">👑</span>
+                <h3 data-i18n="feat2Title" class="text-lg font-bold mt-4 text-zinc-900 dark:text-white uppercase">Certified Coaches</h3>
+                <p data-i18n="feat2Desc" class="text-xs text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">Work closely with elite trainers specializing in bodybuilding, kinetics, and strength coaching.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6 hover:-translate-y-2 transition-all duration-300 reveal">
+                <span class="text-3xl">📈</span>
+                <h3 data-i18n="feat3Title" class="text-lg font-bold mt-4 text-zinc-900 dark:text-white uppercase">Custom Programs</h3>
+                <p data-i18n="feat3Desc" class="text-xs text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">Get highly specific workout schedules crafted dynamically around your biometric markers.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6 hover:-translate-y-2 transition-all duration-300 reveal">
+                <span class="text-3xl">🥗</span>
+                <h3 data-i18n="feat4Title" class="text-lg font-bold mt-4 text-zinc-900 dark:text-white uppercase">Nutrition Guidance</h3>
+                <p data-i18n="feat4Desc" class="text-xs text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">Fuel your growth with custom macronutrient planning tailored for maximum fat loss or bulk.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="memberships" class="max-w-7xl mx-auto px-4 py-16 sm:py-24">
+        <div class="text-center mb-16 reveal">
+            <h2 data-i18n="plansTitle" class="text-3xl sm:text-5xl font-black uppercase text-zinc-900 dark:text-white">Membership Plans</h2>
+            <div class="h-1 w-20 bg-rose-600 mx-auto mt-4 rounded-full"></div>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8 items-stretch">
+            <div class="glass-card rounded-3xl p-8 flex flex-col justify-between hover:border-zinc-700 transition-all reveal">
+                <div>
+                    <h3 data-i18n="plan1Name" class="text-xl font-bold uppercase text-zinc-900 dark:text-white">Basic Plan</h3>
+                    <div class="mt-4 flex items-baseline">
+                        <span class="text-4xl font-black text-rose-600">500</span>
+                        <span class="text-zinc-500 ml-1 text-xs">EGP / month</span>
+                    </div>
+                    <ul class="mt-6 space-y-4 text-sm text-zinc-600 dark:text-zinc-400">
+                        <li class="flex items-center gap-2">✓ <span data-i18n="plan1_1">Standard Gym Access</span></li>
+                        <li class="flex items-center gap-2">✓ <span data-i18n="plan1_2">Locker Room Access</span></li>
+                    </ul>
+                </div>
+                <button data-i18n="btnSelect" class="w-full mt-8 py-3 bg-zinc-800 hover:bg-zinc-700 text-white font-bold rounded-xl transition-all">Select Plan</button>
+            </div>
+            
+            <div class="glass-card rounded-3xl p-8 flex flex-col justify-between border-2 border-rose-600 bg-zinc-900/90 relative scale-105 z-10 transition-all reveal shadow-2xl">
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-rose-600 text-white font-black text-[10px] px-4 py-1 rounded-full uppercase tracking-widest">Most Popular</div>
+                <div>
+                    <h3 data-i18n="plan2Name" class="text-xl font-bold uppercase text-rose-500">Elite Plan</h3>
+                    <div class="mt-4 flex items-baseline">
+                        <span class="text-5xl font-black text-rose-600">1000</span>
+                        <span class="text-zinc-400 ml-1 text-xs">EGP / month</span>
+                    </div>
+                    <ul class="mt-6 space-y-4 text-sm text-zinc-300">
+                        <li class="flex items-center gap-2">✓ <span data-i18n="plan2_1">24/7 VIP Gym Access</span></li>
+                        <li class="flex items-center gap-2">✓ <span data-i18n="plan2_2">All Specialized Classes</span></li>
+                        <li class="flex items-center gap-2">✓ <span data-i18n="plan2_3">Personal Trainer (4x /mo)</span></li>
+                        <li class="flex items-center gap-2">✓ <span data-i18n="plan2_4">Custom Nutrition Plans</span></li>
+                    </ul>
+                </div>
+                <button data-i18n="btnSelect" class="w-full mt-8 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl shadow-lg shadow-rose-600/30 transition-all">Select Plan</button>
+            </div>
+            
+            <div class="glass-card rounded-3xl p-8 flex flex-col justify-between hover:border-zinc-700 transition-all reveal">
+                <div>
+                    <h3 data-i18n="plan3Name" class="text-xl font-bold uppercase text-zinc-900 dark:text-white">Premium Plan</h3>
+                    <div class="mt-4 flex items-baseline">
+                        <span class="text-4xl font-black text-rose-600">800</span>
+                        <span class="text-zinc-500 ml-1 text-xs">EGP / month</span>
+                    </div>
+                    <ul class="mt-6 space-y-4 text-sm text-zinc-600 dark:text-zinc-400">
+                        <li class="flex items-center gap-2">✓ <span data-i18n="plan3_1">Standard Gym Access</span></li>
+                        <li class="flex items-center gap-2">✓ <span data-i18n="plan3_2">Group Fitness Classes</span></li>
+                        <li class="flex items-center gap-2">✓ <span data-i18n="plan3_3">Locker & Sauna Access</span></li>
+                    </ul>
+                </div>
+                <button data-i18n="btnSelect" class="w-full mt-8 py-3 bg-zinc-800 hover:bg-zinc-700 text-white font-bold rounded-xl transition-all">Select Plan</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="bmi" class="max-w-4xl mx-auto px-4 py-16 sm:py-24 reveal">
+        <div class="glass-card rounded-3xl p-8 shadow-2xl border border-zinc-800">
+            <div class="text-center mb-8">
+                <h2 data-i18n="bmiTitle" class="text-2xl sm:text-4xl font-black uppercase text-zinc-900 dark:text-white">Interactive BMI Calculator</h2>
+                <p data-i18n="bmiSubtitle" class="text-xs text-zinc-500 dark:text-zinc-400 mt-2">Check your body mass metrics instantly.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-6">
+                <div class="space-y-4 text-left">
+                    <div>
+                        <label data-i18n="labelWeight" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Weight (KG)</label>
+                        <input type="number" id="bmiWeight" placeholder="e.g. 80" class="w-full bg-zinc-900 text-white border border-zinc-700 rounded-xl px-4 py-3 focus:outline-none focus:border-rose-600">
+                    </div>
+                    <div>
+                        <label data-i18n="labelHeight" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Height (CM)</label>
+                        <input type="number" id="bmiHeight" placeholder="e.g. 180" class="w-full bg-zinc-900 text-white border border-zinc-700 rounded-xl px-4 py-3 focus:outline-none focus:border-rose-600">
+                    </div>
+                    <button id="btnCalculateBmi" data-i18n="btnCalc" class="w-full py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl shadow-lg transition-all uppercase tracking-wider text-sm mt-2">Calculate BMI</button>
+                </div>
+                <div class="flex flex-col justify-center items-center p-6 bg-zinc-900/50 rounded-2xl border border-zinc-800 text-center">
+                    <span data-i18n="resultTitle" class="text-xs uppercase text-zinc-400 tracking-widest font-bold">Your BMI Index</span>
+                    <div id="bmiOutput" class="text-5xl font-black text-rose-600 mt-2">0.0</div>
+                    <div id="bmiStatus" class="mt-3 text-sm font-bold uppercase tracking-wider text-zinc-300">-</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="max-w-7xl mx-auto px-4 py-16 sm:py-24 reveal">
+        <div class="text-center mb-16">
+            <h2 data-i18n="contactTitle" class="text-3xl sm:text-5xl font-black uppercase text-zinc-900 dark:text-white">Get In Touch</h2>
+            <div class="h-1 w-20 bg-rose-600 mx-auto mt-4 rounded-full"></div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-12 items-start">
+            <form class="space-y-4 text-left">
+                <div>
+                    <input type="text" id="contactName" required placeholder="Your Name" class="w-full bg-zinc-900/50 text-white border border-zinc-800 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-rose-600">
+                </div>
+                <div>
+                    <input type="email" id="contactEmail" required placeholder="Your Email" class="w-full bg-zinc-900/50 text-white border border-zinc-800 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-rose-600">
+                </div>
+                <div>
+                    <textarea id="contactMsg" required rows="5" placeholder="Your Message" class="w-full bg-zinc-900/50 text-white border border-zinc-800 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-rose-600 resize-none"></textarea>
+                </div>
+                <button type="submit" data-i18n="btnSend" class="w-full py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl shadow-lg uppercase tracking-wider text-sm transition-all">Send Message</button>
+            </form>
+            
+            <div class="glass-card rounded-3xl p-8 space-y-6 text-left">
+                <div>
+                    <h3 data-i18n="clubInfoSub" class="text-lg font-bold text-rose-500 uppercase tracking-wider">Club Info</h3>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-2 font-mono leading-relaxed">
+                        📞 <span dir="ltr">+20 100 273 9932</span><br>
+                        📧 mohamedhatem.web@gmail.com
+                    </p>
+                </div>
+                <div class="border-t border-zinc-800 my-4"></div>
+                <div>
+                    <h3 data-i18n="hoursSub" class="text-lg font-bold text-rose-500 uppercase tracking-wider">Working Hours</h3>
+                    <p data-i18n="hoursDesc" class="text-xs text-zinc-500 dark:text-zinc-400 mt-2 font-mono leading-relaxed">
+                        Monday - Friday: 24 Hours Open<br>
+                        Saturday - Sunday: 6:00 AM - Midnight
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="max-w-7xl mx-auto px-4 py-8 border-t border-zinc-800 text-center text-[11px] text-zinc-500 font-mono flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div>
+            &copy; 2026 Kilini Fitness. All Rights Reserved.
+        </div>
+        <div class="text-zinc-400 text-xs tracking-wide">
+            Designed & Engineered by <a href="https://mohamed-hatem-web.vercel.app/" target="_blank" class="text-rose-600 font-bold hover:underline">Mohamed Hatem</a>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                floatJoin: "Join Now",
+                navHome: "Home",
+                navAbout: "About",
+                navPlans: "Memberships",
+                navBmi: "BMI Calculator",
+                navContact: "Contact",
+                heroLine1: "BUILD YOUR",
+                heroLine2: "BEST VERSION",
+                heroSubtitle: "Train Hard. Stay Strong. Transform Your Life.",
+                btnJoin: "Join Now",
+                btnExplore: "Explore Club",
+                statMembers: "Active Members",
+                statCoaches: "Expert Coaches",
+                statYears: "Years Experience",
+                statAccess: "24/7",
+                statAccessDesc: "Gym Access",
+                aboutBadge: "Our Story",
+                aboutTitle: "Welcome to Kilini Fitness",
+                aboutDesc: "Founded with a mission to deliver an elite-level fitness environment, Kilini Fitness bridges luxury and hard-core training. We provide top-of-the-line gear, dynamic motivational environments, and scientific athletic coaching to guarantee elite physical transformations.",
+                featuresTitle: "Why Choose Kilini",
+                feat1Title: "Premium Equipment",
+                feat1Desc: "Train on cutting-edge, state-of-the-art biokinetic machines tailored for optimal performance.",
+                feat2Title: "Certified Coaches",
+                feat2Desc: "Work closely with elite trainers specializing in bodybuilding, kinetics, and strength coaching.",
+                feat3Title: "Custom Programs",
+                feat3Desc: "Get highly specific workout schedules crafted dynamically around your biometric markers.",
+                feat4Title: "Nutrition Guidance",
+                feat4Desc: "Fuel your growth with custom macronutrient planning tailored for maximum fat loss or bulk.",
+                plansTitle: "Membership Plans",
+                plan1Name: "Basic Plan",
+                plan1_1: "Standard Gym Access",
+                plan1_2: "Locker Room Access",
+                plan2Name: "Elite Plan",
+                plan2_1: "24/7 VIP Gym Access",
+                plan2_2: "All Specialized Classes",
+                plan2_3: "Personal Trainer (4x /mo)",
+                plan2_4: "Custom Nutrition Plans",
+                plan3Name: "Premium Plan",
+                plan3_1: "Standard Gym Access",
+                plan3_2: "Group Fitness Classes",
+                plan3_3: "Locker & Sauna Access",
+                btnSelect: "Select Plan",
+                bmiTitle: "Interactive BMI Calculator",
+                bmiSubtitle: "Check your body mass metrics instantly.",
+                labelWeight: "Weight (KG)",
+                labelHeight: "Height (CM)",
+                btnCalc: "Calculate BMI",
+                resultTitle: "Your BMI Index",
+                contactTitle: "Get In Touch",
+                btnSend: "Send Message",
+                clubInfoSub: "Club Info",
+                infoLoc: "114 Elite Athlete Street, Cairo, Egypt",
+                hoursSub: "Working Hours",
+                hoursDesc: "Monday - Friday: 24 Hours Open\nSaturday - Sunday: 6:00 AM - Midnight",
+                toggleLangBtn: "العربية",
+                bmiUnder: "Underweight",
+                bmiNormal: "Normal Weight",
+                bmiOver: "Overweight",
+                bmiObese: "Obese"
+            },
+            ar: {
+                floatJoin: "اشترك الآن",
+                navHome: "الرئيسية",
+                navAbout: "عن النادي",
+                navPlans: "العضويات",
+                navBmi: "حساب كتلة الجسم",
+                navContact: "اتصل بنا",
+                heroLine1: "ابنِ",
+                heroLine2: "أفضل نسخة من نفسك",
+                heroSubtitle: "تدرب بقوة. ابقَ شجاعاً. غيّر مجرى حياتك بالكامل.",
+                btnJoin: "اشترك الآن",
+                btnExplore: "اكتشف النادي",
+                statMembers: "عضو نشط",
+                statCoaches: "مدرب محترف",
+                statYears: "أعوام خبرة",
+                statAccess: "24/7",
+                statAccessDesc: "دخول النادي",
+                aboutBadge: "قصتنا",
+                aboutTitle: "مرحباً بك في كيليني فيتنس",
+                aboutDesc: "تأسس كيليني فيتنس برؤية واضحة لتقديم بيئة تدريبية من الصفوة، حيث يجمع بين الفخامة والتدريب القاسي الشاق. نوفر أحدث الأجهزة الرياضية في العالم، مع طاقة تحفيزية خارقة وإشراف رياضي علمي لضمان تحويلات بدنية متكاملة.",
+                featuresTitle: "لماذا كيليني فيتنس؟",
+                feat1Title: "معدات استثنائية فاخرة",
+                feat1Desc: "تدرب على أحدث الأجهزة الحركية والميكانيكية المصممة خصيصاً لأعلى مستويات الأداء الرياضي.",
+                feat2Title: "مدربون معتمدون دولياً",
+                feat2Desc: "اعمل مباشرة مع نخبة من أفضل المدربين المتخصصين في بناء الأجسام وعلوم القوة البدنية.",
+                feat3Title: "أنظمة تدريبية مخصصة",
+                feat3Desc: "احصل على جدول تدريبي دقيق مصمم خصيصاً حول مؤشراتك الحيوية وأهدافك الخاصة.",
+                feat4Title: "إرشاد وتخطيط غذائي",
+                feat4Desc: "غذِّ جسدك بأنظمة غذائية مخصصة لحساب الماكروز بدقة لضمان خسارة الدهون أو التضخيم العضلي.",
+                plansTitle: "خطط العضوية والاشتراكات",
+                plan1Name: "الباقة الأساسية",
+                plan1_1: "دخول اعتيادي لصالة الألعاب",
+                plan1_2: "خزانات الملابس الخاصة",
+                plan2Name: "الباقة النخبوية (Elite)",
+                plan2_1: "دخول VIP على مدار 24/7",
+                plan2_2: "حضور كافة الحصص التدريبية المتخصصة",
+                plan2_3: "مدرب شخصي (4 جلسات شهرياً)",
+                plan2_4: "تصميم أنظمة غذائية مخصصة متجددة",
+                plan3Name: "الباقة المتقدمة",
+                plan3_1: "دخول اعتيادي لصالة الألعاب",
+                plan3_2: "حضور الحصص الرياضية الجماعية",
+                plan3_3: "دخول غرف الخزانات والساونا",
+                btnSelect: "اختر الباقة",
+                bmiTitle: "حاسبة كتلة الجسم التفاعلية (BMI)",
+                bmiSubtitle: "تحقق من مؤشراتك البدنية وصحتك فوراً وبسهولة.",
+                labelWeight: "الوزن (كيلوجرام)",
+                labelHeight: "الطول (سنتيمتر)",
+                btnCalc: "احسب مؤشر الكتلة",
+                resultTitle: "مؤشر كتلة جسمك الحالي",
+                contactTitle: "تواصل معنا مباشرة",
+                btnSend: "إرسال الرسالة",
+                clubInfoSub: "معلومات النادي",
+                infoLoc: "114 شارع النخبة الرياضية، القاهرة، مصر",
+                hoursSub: "ساعات العمل الرسمية",
+                hoursDesc: "من الإثنين إلى الجمعة: مفتوح على مدار 24 ساعة\nالسبت والأحد: من 6:00 صباحاً حتى منتصف الليل",
+                toggleLangBtn: "English",
+                bmiUnder: "وزن تحت الطبيعي",
+                bmiNormal: "وزن مثالي متناسق",
+                bmiOver: "زيادة في الوزن",
+                bmiObese: "سمنة مفرطة"
+            }
+        };
+
+        let currentLang = 'en';
+        const htmlElement = document.documentElement;
+        const bodyElement = document.body;
+        const langToggleBtn = document.getElementById('langToggle');
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const logoText = document.getElementById('logoText');
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            if (lang === 'ar') {
+                htmlElement.setAttribute('dir', 'rtl');
+                htmlElement.setAttribute('lang', 'ar');
+                bodyElement.classList.remove('font-en');
+                bodyElement.classList.add('font-ar');
+                document.querySelectorAll('.text-left').forEach(el => {
+                    if(!el.classList.contains('font-mono') && !el.classList.contains('space-y-6')) {
+                        el.classList.remove('text-left'); el.classList.add('text-right');
+                    }
+                });
+                logoText.textContent = "كيليني فيتنس";
+            } else {
+                htmlElement.setAttribute('dir', 'ltr');
+                htmlElement.setAttribute('lang', 'en');
+                bodyElement.classList.remove('font-ar');
+                bodyElement.classList.add('font-en');
+                document.querySelectorAll('.text-right').forEach(el => {
+                    el.classList.remove('text-right'); el.classList.add('text-left');
+                });
+                logoText.textContent = "Kilini Fitness";
+            }
+
+            langToggleBtn.textContent = translations[lang].toggleLangBtn;
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) element.innerHTML = translations[lang][key];
+            });
+
+            document.getElementById('contactName').placeholder = lang === 'ar' ? "الاسم الكامل" : "Your Name";
+            document.getElementById('contactEmail').placeholder = lang === 'ar' ? "البريد الإلكتروني" : "Your Email";
+            document.getElementById('contactMsg').placeholder = lang === 'ar' ? "نص الرسالة المطلوبة" : "Your Message";
+        }
+
+        langToggleBtn.addEventListener('click', () => {
+            updateLanguage(currentLang === 'en' ? 'ar' : 'en');
+        });
+
+        // Theme Toggle (Dark/Light)
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            } else {
+                htmlElement.classList.add('dark');
+                moonIcon.classList.add('hidden');
+                sunIcon.classList.remove('hidden');
+            }
+        });
+
+        // Scroll Progress Bar Update
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + "%";
+        });
+
+        // Interactive BMI Engine
+        document.getElementById('btnCalculateBmi').addEventListener('click', () => {
+            const weight = parseFloat(document.getElementById('bmiWeight').value);
+            const height = parseFloat(document.getElementById('bmiHeight').value) / 100;
+
+            if (weight > 0 && height > 0) {
+                const bmi = (weight / (height * height)).toFixed(1);
+                document.getElementById('bmiOutput').textContent = bmi;
+                
+                let statusText = '';
+                if (bmi < 18.5) statusText = translations[currentLang].bmiUnder;
+                else if (bmi < 25) statusText = translations[currentLang].bmiNormal;
+                else if (bmi < 30) statusText = translations[currentLang].bmiOver;
+                else statusText = translations[currentLang].bmiObese;
+                
+                document.getElementById('bmiStatus').textContent = statusText;
+            }
+        });
+
+        // Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                    
+                    // Trigger dynamic counter logic inside revealed view
+                    const numberEl = entry.target.querySelector('.count-number');
+                    if (numberEl) {
+                        const target = parseInt(numberEl.getAttribute('data-target'));
+                        let count = 0;
+                        const speed = target / 50;
+                        const updateCount = () => {
+                            if (count < target) {
+                                count += Math.ceil(speed);
+                                if (count > target) count = target;
+                                numberEl.textContent = count + "+";
+                                setTimeout(updateCount, 30);
+                            }
+                        };
+                        updateCount();
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
